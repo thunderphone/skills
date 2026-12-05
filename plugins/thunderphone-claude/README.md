@@ -38,9 +38,12 @@ recordings of calls.
 People your agent talks to are told. By default, every phone call your agent
 makes or answers opens with a spoken notice: "This call is with an AI
 assistant and will be recorded and transcribed." When recording is off, the
-notice says only that the caller is talking to an AI. Claude can't turn this
-notice off or reword it; it can be turned off only in ThunderPhone, by the
-account confirming that it tells callers itself.
+notice says only that the caller is talking to an AI. On a call your agent
+makes where the person speaks first, the notice plays until the agent's own
+instructions have it say it's an AI and that the call is recorded (only that
+it's an AI when recording is off); then it says so itself, right after their
+hello. Claude can't turn this notice off or reword it; it can be turned off
+only in ThunderPhone, by the account confirming that it tells callers itself.
 
 ## Troubleshooting
 

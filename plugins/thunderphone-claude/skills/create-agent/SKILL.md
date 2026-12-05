@@ -33,10 +33,17 @@ metadata:
    `voicemail_action` `message` with a `voicemail_message` that does the same:
    without it the agent makes up a voicemail from an inbound script ("returning
    your call").
-5. **Create it** with `create_agent`. A new agent has no phone number, so it
+5. **Say it's an AI after the hello.** When the agent calls people and they
+   speak first, its line after their hello says who it is, that it's an AI
+   assistant, and the business, and, when its calls are recorded
+   (`call_recording_enabled`, on unless the user turned recording off), that
+   the call is recorded: "This is Maya, an AI assistant from Harbor Dental.
+   This call is recorded." Write it into the prompt: on those calls the agent's
+   own words, not a recorded notice over the person's hello, tell them.
+6. **Create it** with `create_agent`. A new agent has no phone number, so it
    takes no calls. Do not call `deploy_agent` until the user has heard or seen a
    test, and never ask "ready to go live?" before that.
-6. **Let them hear it.** Offer to let the user talk to the agent right away.
+7. **Let them hear it.** Offer to let the user talk to the agent right away.
    Where this chat has `talk_to_agent`, use it: its card calls their phone or
    opens the talk page and shows the conversation. Otherwise
    `create_talk_link` gives a link they open in a browser to talk to it, paid
@@ -52,7 +59,7 @@ metadata:
    how the call went. Mention the `web_url` from the result as the place to see
    and edit the agent in ThunderPhone, then offer the next step: more tests (the
    test-agent skill).
-7. **Callers who speak another language** hear the agent in that language, but
+8. **Callers who speak another language** hear the agent in that language, but
    check what the opening AI notice and any recording notice say, and tell the
    user if they are still in English.
 
