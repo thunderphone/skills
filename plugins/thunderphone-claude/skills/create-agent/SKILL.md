@@ -24,26 +24,38 @@ metadata:
    switch to a voice that costs more, not when the deploy fails.
 4. **Write the prompt** for the ear: short sentences, one question at a time,
    no lists read aloud, and never a made-up fact (it takes a message instead).
-   The first line greets with the business name; it never opens with what it
-   can't do. `review_prompt` checks a prompt against ThunderPhone's style rules.
+   On calls it answers, the first line greets with the business name; it never
+   opens with what it can't do. `review_prompt` checks a prompt against ThunderPhone's style rules.
    Put behavior that a setting controls in the setting, not in prompt text:
    `endpointing`, `tool_start_line`, `silence_checkins_enabled`,
    `language_switching`, `voicemail_action`, `transfer_destinations`. An agent
-   that will call people needs an opening that says who is calling and why, and
-   `voicemail_action` `message` with a `voicemail_message` that does the same:
-   without it the agent makes up a voicemail from an inbound script ("returning
-   your call").
-5. **Say it's an AI after the hello.** When the agent calls people and they
+   that will call people needs `voicemail_action` `message` with a
+   `voicemail_message` that says who is calling and why: without it the agent
+   makes up a voicemail from an inbound script ("returning your call").
+5. **Open calls out short.** An agent that calls people starts with one line
+   that gets attention, a greeting and the person's name from the call's
+   variables ("Hi, is this {{name}}?"), and waits for the answer. People hang
+   up on a first line that pitches or runs long, so the pitch comes after. The
+   next line says who is calling, for which business and why, with the notices
+   the places it calls need, such as that it is an AI assistant and that the
+   call is recorded: look them up with `search_docs` ("outbound calling laws",
+   "recording consent") instead of guessing. Most people answer an unknown
+   number with "Hello?", so by default the person speaks first, and if nobody
+   says anything the agent says its opening line after a few seconds. An agent
+   that calls businesses that answer with a phone menu can start out ready for
+   the menu. `get_agent_capabilities` lists the opening settings this agent
+   has; explain each in a sentence, by what the person called hears.
+6. **Say it's an AI after the hello.** When the agent calls people and they
    speak first, its line after their hello says who it is, that it's an AI
    assistant, and the business, and, when its calls are recorded
    (`call_recording_enabled`, on unless the user turned recording off), that
    the call is recorded: "This is Maya, an AI assistant from Harbor Dental.
    This call is recorded." Write it into the prompt: on those calls the agent's
    own words, not a recorded notice over the person's hello, tell them.
-6. **Create it** with `create_agent`. A new agent has no phone number, so it
+7. **Create it** with `create_agent`. A new agent has no phone number, so it
    takes no calls. Do not call `deploy_agent` until the user has heard or seen a
    test, and never ask "ready to go live?" before that.
-7. **Let them hear it.** Offer to let the user talk to the agent right away.
+8. **Let them hear it.** Offer to let the user talk to the agent right away.
    Where this chat has `talk_to_agent`, use it: its card calls their phone or
    opens the talk page and shows the conversation. Otherwise
    `create_talk_link` gives a link they open in a browser to talk to it, paid
@@ -59,7 +71,7 @@ metadata:
    how the call went. Mention the `web_url` from the result as the place to see
    and edit the agent in ThunderPhone, then offer the next step: more tests (the
    test-agent skill).
-8. **Callers who speak another language** hear the agent in that language, but
+9. **Callers who speak another language** hear the agent in that language, but
    check what the opening AI notice and any recording notice say, and tell the
    user if they are still in English.
 
