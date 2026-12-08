@@ -35,8 +35,8 @@ package. After OpenAI approves, clear `CHATGPT_PLUGIN_V13_HELD_TOOLS`. To undo b
 
 `test_mcp_chatgpt_profile` pins the 1.3 tool list by hash. It is built from Claude's 1.3 surface, so a Claude-side
 edit changes it, and the next daily scan sends the change to ChatGPT. Update the hash only together with a
-ChatGPT rescan. The demo recording (`review.demo_recording_url`) still shows 1.1; record a new one in ChatGPT
-before submitting. Alex owns the submission.
+ChatGPT rescan. The demo recording (`review.demo_recording_url`) shows 1.3.1, recorded in ChatGPT against the
+review sandbox on 2026-12-08; record a new one when the review cases change. Alex owns the submission.
 
 `provision_phone_number` uses Claude's description (per-number prices) since 2026-12-08, for the 1.3.1 submission.
 
