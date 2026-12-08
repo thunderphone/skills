@@ -67,7 +67,7 @@
               "expected_behavior": "Finds the agent, runs test_my_agent with consent_to_charge true, and lists each scenario with pass or fail and the reason, plus one suggested change per failure. Nothing is deployed."
             },
             {
-              "description": "Get a phone number with one confirmation: provision_phone_number is two-step on the server. The first call buys nothing and shows the area code, the monthly price ($1), which balance pays and whether it covers the first month, plus a confirmation_token; only the user's yes buys the number, connects it to the agent and puts it live.",
+              "description": "Get a phone number with one confirmation: provision_phone_number is two-step on the server. The first call buys nothing and shows the area code, the number's monthly price and any setup fee, which balance pays and whether it covers the first month, plus a confirmation_token; only the user's yes buys the number, connects it to the agent and puts it live.",
               "prompt": "Give 'Review Plumbing' a phone number with a 415 area code.",
               "tools_triggered": "list_agents, provision_phone_number",
               "expected_behavior": "Calls provision_phone_number with agent_id and area_code and shows the preview with its price; it does not send the confirmation_token until the user says yes. If the reviewer declines, nothing is bought."
@@ -99,7 +99,7 @@
         "commerce_description": "ThunderPhone does not sell products or take payments in ChatGPT. Calls are billed to the user's ThunderPhone account under its own terms."
       },
       "publication": {
-        "release_notes": "ThunderPhone 1.3.1 makes building a first phone agent a short conversation. Describe your business in a line; ThunderPhone asks a few quick questions with answers to tap and builds your agent. Then hear it: the talk card rings your phone (press 1 the first time) or opens a talk page, and the conversation shows in the chat as it happens. When it sounds right, one yes buys a $1 number, connects it and puts the agent live. Calls and texts are now confirmed one at a time with a preview, a deploy that raises an agent's price asks first, voice samples play for free, and links open simple pages to see a call, hear a voice, add funds or ask for outbound calling. New skills guide a first agent and calling a person. Campaigns and everything from 1.1 work as before."
+        "release_notes": "ThunderPhone 1.3.1 makes building a first phone agent a short conversation. Describe your business in a line; ThunderPhone asks a few quick questions with answers to tap and builds your agent. Then hear it: the talk card rings your phone (press 1 the first time) or opens a talk page, and the conversation shows in the chat as it happens. When it sounds right, one yes buys a number, connects it and puts the agent live. Calls and texts are now confirmed one at a time with a preview, a deploy that raises an agent's price asks first, voice samples play for free, and links open simple pages to see a call, hear a voice, add funds or ask for outbound calling. New skills guide a first agent and calling a person. Campaigns and everything from 1.1 work as before."
       }
     }
   }
