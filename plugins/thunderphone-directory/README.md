@@ -11,7 +11,26 @@ bought, connected and put live with one yes, free voice samples, simple pages fo
 tools and `test_integration` that OpenAI approved; Claude's profile drops them at Anthropic's request.
 
 The server side is `api/orgs/mcp_profiles.py` `CHATGPT` (ChatGPT's connector, redirecting to chatgpt.com, and
-Codex). Off, those connections get the 1.1 surface OpenAI approved, byte for byte.
+Codex), on while `CHATGPT_PLUGIN_V13` is.
+
+## Nothing waits for a submission (Alex, 2026-12-08)
+
+Founder ruling "Nothing ships frozen or drifts; plugins never hold other work" (`docs/agent/process-policy.md`):
+every server change reaches ChatGPT's listing at the deploy that ships it, like every other client's. Nothing on
+the server is held back for a submission. What stays pinned is only what live callers depend on: the published call
+shapes (`api/orgs/test_mcp_v1_1.py`) and the tools OpenAI holds for review (`CHATGPT_PLUGIN_V13_HELD_TOOLS`, below).
+
+The cadence:
+- After a production deploy that changes ChatGPT's listing, a founder clicks Rescan in the portal. Changed tools
+  that pass OpenAI's checks go live in ChatGPT; the rest are held for manual review and keep their earlier version.
+  Add a held tool to `CHATGPT_PLUGIN_V13_HELD_TOOLS` so ChatGPT keeps calling it the way its live version says.
+- The package (skills, manifest) is resubmitted whenever it has an update ready; a founder clicks Submit. Its review
+  time holds only that package version, never the API, web, Zeus or MCP changes behind it.
+- `cd api && python manage.py mcp_listing_changes` lists what changed in each listing since the last submission
+  (`api/orgs/mcp_submitted_listings.json`); after submitting, `--record` updates that record. It reports, and never
+  fails a build.
+- As of 2026-12-08 OpenAI has a manual review appeal open for 1.3.1 (scans paused), so listing changes don't reach
+  ChatGPT until it resolves. That holds nothing here.
 
 How OpenAI's portal takes tool changes (learned 2026-11-20): it scans the server daily, and on Rescan, through the
 portal's own connection, which is ThunderPhone org 6 in production. Every changed tool that passes its checks is
@@ -33,9 +52,9 @@ other tool it held to the list. Then "Request manual review" on the MCPs tab and
 package. After OpenAI approves, clear `CHATGPT_PLUGIN_V13_HELD_TOOLS`. To undo before that, set
 `CHATGPT_PLUGIN_V13=false` and Rescan, which puts the 1.1 surface back.
 
-`test_mcp_chatgpt_profile` pins the 1.3 tool list by hash. It is built from Claude's 1.3 surface, so a Claude-side
-edit changes it, and the next daily scan sends the change to ChatGPT. Update the hash only together with a
-ChatGPT rescan. The demo recording (`review.demo_recording_url`) shows 1.3.1, recorded in ChatGPT against the
+ChatGPT's list is built from Claude's 1.3 surface, so a Claude-side edit changes it too, and the next scan sends
+the change to ChatGPT. `api/orgs/test_mcp_listing_snapshot.py` checks the one pin left: a held tool keeps its
+approved definition for ChatGPT connections outside `CHATGPT_PLUGIN_V13_ORG_IDS`. The demo recording (`review.demo_recording_url`) shows 1.3.1, recorded in ChatGPT against the
 review sandbox on 2026-12-08; record a new one when the review cases change. Alex owns the submission.
 
 `provision_phone_number` uses Claude's description (per-number prices) since 2026-12-08, for the 1.3.1 submission.
