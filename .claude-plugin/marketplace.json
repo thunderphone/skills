@@ -27,6 +27,7 @@
         "./add-knowledge",
         "./test-agent",
         "./iterate-on-agent",
+        "./thunderphone-cli",
         "./run-campaign",
         "./embed-web-widget",
         "./use-with-pipecat",
