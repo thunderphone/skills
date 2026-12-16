@@ -174,7 +174,8 @@ settings and also runs on every pull request that touches the plugin).
 
 `plugins/thunderphone-agent-plugin/` is the package for Grok Build, GitHub
 Copilot, VS Code and Kiro: an Agent Plugins 1.0 `plugin.json` and `mcp.json`, a
-`.cursor-plugin/plugin.json` for Grok Build, and every skill in
+`.cursor-plugin/plugin.json` for Grok Build, a `.mcp.json` for the Grok Build
+terminal (`grok` reads neither `mcp.json` nor `.cursor-plugin/plugin.json`), and every skill in
 `plugins/thunderphone-directory/skills/` (the same sync script copies them;
 those clients get the full MCP tool list, campaigns included). The catalogs that
 point at it are `.cursor-plugin/marketplace.json` and
