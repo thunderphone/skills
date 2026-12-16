@@ -1,0 +1,18 @@
+{
+  "name": "thunderphone-skills",
+  "owner": {
+    "name": "ThunderPhone",
+    "email": "support@thunderphone.com"
+  },
+  "metadata": {
+    "description": "ThunderPhone's plugin for Grok Build: build, test and run AI phone agents, signed in with OAuth.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "thunderphone",
+      "source": "./plugins/thunderphone-agent-plugin",
+      "description": "Answer and place phone calls with voice AI. Build an AI receptionist or phone agent, get a phone number and run test calls."
+    }
+  ]
+}

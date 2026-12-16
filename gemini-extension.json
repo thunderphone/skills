@@ -1,0 +1,11 @@
+{
+  "name": "thunderphone",
+  "version": "1.0.0",
+  "description": "Build, test and run AI phone agents with ThunderPhone. Sign in with ThunderPhone in your browser; no API key.",
+  "contextFileName": "GEMINI.md",
+  "mcpServers": {
+    "thunderphone": {
+      "httpUrl": "https://api.thunderphone.com/v1/mcp"
+    }
+  }
+}

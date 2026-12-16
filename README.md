@@ -26,9 +26,37 @@ codex plugin marketplace add thunderphone/skills
 codex plugin add thunderphone@thunderphone-skills
 ```
 
-For Cursor or VS Code, clone the repository and copy the skill directories into
-the agent-skills directory supported by your client. Do not copy `plugins/`,
-which is a generated Codex mirror.
+The other clients install the OAuth-only plugin in
+[`plugins/thunderphone-agent-plugin/`](./plugins/thunderphone-agent-plugin/)
+(Agent Plugins 1.0: the MCP server and the MCP skills, no REST skills and no key):
+
+```bash
+# GitHub Copilot CLI
+copilot plugin install thunderphone/skills:plugins/thunderphone-agent-plugin
+
+# Gemini CLI (the extension at this repository's root: the MCP server and GEMINI.md)
+gemini extensions install https://github.com/thunderphone/skills
+```
+
+- **Grok Build (Cursor):** once it is listed, install ThunderPhone from the
+  marketplace. On Teams and Enterprise plans, an admin can add this repository
+  now under **Dashboard → Plugins & MCPs → New marketplace → Import from a
+  repository** (`.cursor-plugin/marketplace.json`).
+- **VS Code:** run **Chat: Install Plugin from Source** and enter
+  `https://github.com/thunderphone/skills` (VS Code reads
+  `.github/plugin/marketplace.json`).
+- **Kiro:** in the Powers panel choose **Add Custom Power → Import power from a
+  repository URL** and enter
+  `https://github.com/thunderphone/skills/tree/main/plugins/thunderphone-agent-plugin`.
+
+Each client opens a ThunderPhone sign-in in the browser the first time it
+connects. Chat apps such as Gemini, Grok, Perplexity, Mistral, Manus and Notion
+take the server URL as a custom connector:
+[Use ThunderPhone in other AI apps](https://thunderphone.com/docs/guides/use-in-other-ai-apps).
+
+To use only the REST skills in another client, clone the repository and copy
+the skill directories at its root into the agent-skills directory your client
+supports. Do not copy `plugins/`, which holds the generated packages.
 
 ## Connect the MCP server
 
@@ -67,15 +95,21 @@ supported clients.
 - No hooks, no local servers, no package installs.
 
 Your MCP client stores the OAuth token; ThunderPhone keeps only a hashed copy
-to check it. To disconnect, open **Organization → API keys → Authorized apps**
-in the ThunderPhone dashboard and choose **Revoke**
+to check it. To disconnect, open **Settings → Security → Apps you connected**
+in ThunderPhone and choose **Disconnect**
 ([OAuth guide](https://thunderphone.com/docs/guides/oauth.md)). What ThunderPhone
 collects and how it is used is in the [privacy policy](https://thunderphone.com/privacy).
 
 The server is listed in the official MCP Registry as
-`io.github.thunderphone/thunderphone` (`server.json` in this repo). After changing that file,
-an org owner republishes it with `mcp-publisher login github && mcp-publisher publish` from
-this directory.
+`io.github.thunderphone/thunderphone` (`server.json` in this repo). Its remote declares no
+header, so registry clients sign in with OAuth instead of asking for a key. After changing that
+file, raise its `version` and have an owner of the `thunderphone` GitHub organization republish
+it from this directory. `mcp-publisher login github`'s browser flow can't see organization roles,
+so log in with a token that can read them (the GitHub CLI's token has `read:org`):
+
+```bash
+mcp-publisher login github --token "$(gh auth token)" && mcp-publisher publish
+```
 
 ## Skills
 
@@ -137,6 +171,19 @@ the package names nothing but tools production lists to Claude, none of which
 takes personal details, documents or secrets
 (`scripts/claude-plugin-surface-check.py`, which reads production's switch
 settings and also runs on every pull request that touches the plugin).
+
+`plugins/thunderphone-agent-plugin/` is the package for Grok Build, GitHub
+Copilot, VS Code and Kiro: an Agent Plugins 1.0 `plugin.json` and `mcp.json`, a
+`.cursor-plugin/plugin.json` for Grok Build, and every skill in
+`plugins/thunderphone-directory/skills/` (the same sync script copies them;
+those clients get the full MCP tool list, campaigns included). The catalogs that
+point at it are `.cursor-plugin/marketplace.json` and
+`.github/plugin/marketplace.json`; `gemini-extension.json` and `GEMINI.md` are
+the Gemini CLI extension, which must sit at the repository root.
+`scripts/agent-skills-check.py` fails if any of them declares a header, env or
+command for the MCP server, if the skills drift, or if `server.json`'s remote
+asks for a header. Raise the version in both of that package's manifests when
+its skills change, then resubmit it where it is listed.
 
 ## Maintainers
 

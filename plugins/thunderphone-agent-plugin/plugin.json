@@ -1,0 +1,25 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "thunderphone",
+  "version": "1.0.0",
+  "description": "Answer and place phone calls with voice AI. Build an AI receptionist, an AI phone agent for your call center, or a customer service voice agent. Get a phone number and run test calls.",
+  "author": {
+    "name": "ThunderPhone",
+    "email": "support@thunderphone.com",
+    "url": "https://thunderphone.com"
+  },
+  "homepage": "https://thunderphone.com/docs/guides/use-in-other-ai-apps",
+  "repository": "https://github.com/thunderphone/skills",
+  "license": "MIT",
+  "keywords": [
+    "thunderphone",
+    "voice-agent",
+    "voice-ai",
+    "phone-agent",
+    "ai-receptionist",
+    "call-center",
+    "phone-number",
+    "telephony",
+    "mcp"
+  ]
+}

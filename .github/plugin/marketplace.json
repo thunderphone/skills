@@ -1,0 +1,27 @@
+{
+  "name": "thunderphone-skills",
+  "owner": {
+    "name": "ThunderPhone",
+    "email": "support@thunderphone.com"
+  },
+  "metadata": {
+    "description": "ThunderPhone's plugin for GitHub Copilot and VS Code: build, test and run AI phone agents, signed in with OAuth.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "thunderphone",
+      "description": "Answer and place phone calls with voice AI. Build an AI receptionist or phone agent, get a phone number and run test calls.",
+      "version": "1.0.0",
+      "author": {
+        "name": "ThunderPhone",
+        "url": "https://thunderphone.com"
+      },
+      "homepage": "https://thunderphone.com/docs/guides/use-in-other-ai-apps",
+      "repository": "https://github.com/thunderphone/skills",
+      "license": "MIT",
+      "keywords": ["thunderphone", "voice-agent", "voice-ai", "phone-agent", "ai-receptionist", "telephony"],
+      "source": "./plugins/thunderphone-agent-plugin"
+    }
+  ]
+}

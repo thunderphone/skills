@@ -3,7 +3,7 @@
   "name": "io.github.thunderphone/thunderphone",
   "title": "ThunderPhone",
   "description": "Build, test, deploy and run AI phone agents: agents, numbers, calls, tests, knowledge, campaigns.",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "websiteUrl": "https://thunderphone.com/developers",
   "repository": {
     "url": "https://github.com/thunderphone/skills",
@@ -22,15 +22,7 @@
   "remotes": [
     {
       "type": "streamable-http",
-      "url": "https://api.thunderphone.com/v1/mcp",
-      "headers": [
-        {
-          "name": "Authorization",
-          "description": "Bearer <organization API key from app.thunderphone.com Settings > API keys>, e.g. 'Bearer sk_live_...'",
-          "isRequired": true,
-          "isSecret": true
-        }
-      ]
+      "url": "https://api.thunderphone.com/v1/mcp"
     }
   ],
   "packages": [
@@ -38,7 +30,7 @@
       "registryType": "npm",
       "registryBaseUrl": "https://registry.npmjs.org",
       "identifier": "@thunderphone/mcp",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "transport": {
         "type": "stdio"
       },
