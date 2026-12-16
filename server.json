@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.thunderphone/thunderphone",
   "title": "ThunderPhone",
-  "description": "Build, test, deploy and run AI phone agents: agents, numbers, calls, tests, knowledge, campaigns.",
-  "version": "1.1.2",
+  "description": "AI voice agent to answer and place business calls, read calls, and test changes.",
+  "version": "1.1.3",
   "websiteUrl": "https://thunderphone.com/developers",
   "repository": {
     "url": "https://github.com/thunderphone/skills",

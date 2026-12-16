@@ -12,7 +12,7 @@
     {
       "name": "thunderphone",
       "source": "./plugins/thunderphone-agent-plugin",
-      "description": "Answer and place phone calls with voice AI. Build an AI receptionist or phone agent, get a phone number and run test calls."
+      "description": "AI voice agent that answers and places business calls in 62 languages, takes caller details, calls back leads, and lets you read calls and test changes."
     }
   ]
 }

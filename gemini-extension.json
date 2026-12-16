@@ -1,7 +1,7 @@
 {
   "name": "thunderphone",
   "version": "1.0.0",
-  "description": "Build, test and run AI phone agents with ThunderPhone. Sign in with ThunderPhone in your browser; no API key.",
+  "description": "Set up an AI voice agent in Gemini to answer and place business calls. Sign in with ThunderPhone in your browser.",
   "contextFileName": "GEMINI.md",
   "mcpServers": {
     "thunderphone": {
