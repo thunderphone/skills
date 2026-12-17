@@ -134,7 +134,7 @@
   "demoRecording": {
     "url": "https://cdn.thunderphone.com/review/1bDM1eq8EaqSNMd2h20BNvkp/thunderphone-chatgpt-demo-v101.mp4",
     "recorded": "2026-10-02",
-    "notes": "ChatGPT Developer Mode against the reviewer sandbox (org 172) after #2902 reached production: 5 positive and 4 negative cases (the portal takes 3; bulk calls is the extra). Origin: $web/review/ on stthunderphoneprod (unlisted path; keep while in review). The 2026-09-18 video stays at its old path. v1.1 needs a new recording with the 1.1 test cases before submission; the URL in plugin.json is still the 1.0.1 video."
+    "notes": "ChatGPT Developer Mode against the reviewer sandbox (org 172) after #2902 reached production: 5 positive and 4 negative cases (the portal takes 3; bulk calls is the extra). Origin: $web/review/ on stthunderphonecdnprod (stthunderphoneprod until 2026-12-17; unlisted path; keep while in review). The 2026-09-18 video stays at its old path. v1.1 needs a new recording with the 1.1 test cases before submission; the URL in plugin.json is still the 1.0.1 video."
   },
   "claudeDirectory": {
     "status": "submitted 2026-09-19, in review",
