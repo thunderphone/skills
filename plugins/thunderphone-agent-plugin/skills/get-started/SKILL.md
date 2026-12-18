@@ -171,7 +171,8 @@ skills).
 When they want real callers to reach it, ask in one question how: a new
 ThunderPhone number, the number they have now forwarded to a new one by their
 phone company (the simplest way to keep it), or their own carrier (the
-get-phone-number skill).
+get-phone-number skill). A number outside the US starts with what it is for,
+where and who it is for, before any order (the get-phone-number skill).
 
 For a new number, check `get_billing_summary` first: the usual monthly price is
 `phone_number_monthly_cents`, and a new number also has a one-time setup fee;
